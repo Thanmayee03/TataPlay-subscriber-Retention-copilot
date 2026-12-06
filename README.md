@@ -111,7 +111,7 @@ Subscribers
 - Original records: 2,415
 - Exact duplicate rows: 15
 - Distinct subscriber IDs: 2,400
-- Invalid ages outside the 10â€“100 range: 6
+- Invalid ages outside the 10–100 range: 6
 - Missing age values: 99
 - Missing payment mode values: 116
 - Missing next-cycle recharge values: 516
@@ -155,7 +155,7 @@ Success| 11,442
 Failed| 1,422
 Pending| 121
 
-Total successful recharge amount: â‚¹6,457,573.
+Total successful recharge amount: ₹6,457,573.
 
 SQLite database
 
@@ -163,9 +163,9 @@ The cleaned datasets were stored in "data/tataplay.db".
 
 The database contains three tables:
 
-- subscribers â€“ 2,400 records
-- recharges â€“ 12,985 records
-- plans â€“ 6 records
+- subscribers – 2,400 records
+- recharges – 12,985 records
+- plans – 6 records
 
 SQL analysis
 
@@ -178,7 +178,7 @@ Four SQL queries were implemented:
 
 Revenue by plan
 
-Plan| Total Revenue (â‚¹)| Average Recharge (â‚¹)| Subscribers
+Plan| Total Revenue (₹)| Average Recharge (₹)| Subscribers
 Premium| 1,471,199| 860.35| 339
 Standard| 1,323,622| 492.60| 559
 Standard HD| 1,283,471| 645.61| 407
@@ -190,7 +190,7 @@ A total of 76 subscribers had never successfully recharged. Of these, 68 had zer
 
 The city-wise ranking showed the highest-ranked cities using the three ranking functions. ROW_NUMBER used subscriber ID as a tie-breaker.
 
-For subscriber TP00010, five recharge records were found. The running totals were â‚¹498, â‚¹996, â‚¹1,494, â‚¹1,992, and â‚¹2,490.
+For subscriber TP00010, five recharge records were found. The running totals were ₹498, ₹996, ₹1,494, ₹1,992, and ₹2,490.
 
 ## Part B – Churn Prediction You Can Trust
 
@@ -202,8 +202,8 @@ The target variable is "churned", a binary classification target.
 
 The cost assumptions used were:
 
-- False Negative: â‚¹1,200, representing a missed churner.
-- False Positive: â‚¹300, representing an unnecessary retention offer.
+- False Negative: ₹1,200, representing a missed churner.
+- False Positive: ₹300, representing an unnecessary retention offer.
 
 The cleaned subscriber dataset contained 514 churned subscribers out of 2,400, giving a churn rate of 21.42%.
 
@@ -277,10 +277,10 @@ Baseline models and overfitting
 The following models were compared on validation data:
 
 Model| Accuracy| Precision| Recall| F1 Score
-Majority classifier| 0.785| â€“| â€“| 0.000
+Majority classifier| 0.785| –| –| 0.000
 Logistic Regression| 0.833| 0.646| 0.495| 0.560
-Decision Tree| â€“| â€“| â€“| 0.459
-Random Forest| â€“| â€“| â€“| 0.514
+Decision Tree| –| –| –| 0.459
+Random Forest| –| –| –| 0.514
 
 The unrestricted Decision Tree and Random Forest achieved training accuracy of 1.0, while their validation F1 scores were much lower. This indicates overfitting.
 
@@ -340,11 +340,11 @@ Thresholds from 0.10 to 0.90, in increments of 0.05, were evaluated on validatio
 
 The cost function was:
 
-"Total Cost = (False Negatives Ã— â‚¹1,200) + (False Positives Ã— â‚¹300)"
+"Total Cost = (False Negatives × ₹1,200) + (False Positives × ₹300)"
 
 Model| Selected Threshold| Validation Cost
-Logistic Regression| 0.20| â‚¹56,400
-Random Forest| 0.30| â‚¹53,100
+Logistic Regression| 0.20| ₹56,400
+Random Forest| 0.30| ₹53,100
 
 The Random Forest was selected because it achieved the lower validation cost.
 
@@ -362,7 +362,7 @@ TP| 86
 Precision| 0.457
 Recall| 0.835
 F1 Score| 0.591
-Cost| â‚¹51,000
+Cost| ₹51,000
 
 Random Forest
 
@@ -374,16 +374,16 @@ TP| 74
 Precision| 0.525
 Recall| 0.718
 F1 Score| 0.607
-Cost| â‚¹54,900
+Cost| ₹54,900
 
 For comparison:
 
-- Taking no retention action would cost â‚¹123,600.
-- Offering retention to everyone would cost â‚¹113,100.
+- Taking no retention action would cost ₹123,600.
+- Offering retention to everyone would cost ₹113,100.
 
 The Random Forest was retained because its validation cost was lower. Its test cost was higher than Logistic Regression's, but the model met the specified selection criteria:
 
-- Cost below â‚¹74,160.
+- Cost below ₹74,160.
 - Recall above 0.55.
 - F1 score above 0.50.
 
@@ -438,7 +438,7 @@ K| Inertia| Silhouette Score
 4| 2193.93| 0.340
 5| 1781.09| 0.343
 6| 1502.48| 0.344
-7| 1292.83| 0.336
+7| 1292.83| 0.364
 8| 1191.41| 0.336
 
 K=2 produced the highest silhouette score, while inertia continued decreasing as K increased. K=4 was selected from the required business-choice range of K=3, 4, and 5, considering the balance between cluster separation, the elbow pattern, and useful subscriber groups.
@@ -447,7 +447,7 @@ Segment profiling
 
 The four segments were profiled using subscriber count, average tenure, average viewing hours, average recharge, and churn rate.
 
-Segment| Subscribers| Average Tenure| Average Viewing Hours| Average Recharge (â‚¹)| Churn Rate
+Segment| Subscribers| Average Tenure| Average Viewing Hours| Average Recharge (₹)| Churn Rate
 Casual Viewers| 593| 23.58| 7.08| 301.33| 22.43%
 Regular Subscribers| 543| 34.16| 22.24| 559.73| 13.44%
 Premium Engaged Subscribers| 480| 34.20| 33.64| 942.32| 10.62%
@@ -462,7 +462,7 @@ The segment names and suggested actions were:
 - Premium Engaged Subscribers: Prioritise loyalty and premium retention.
 - At-Risk: Prioritise retention outreach.
 
-A new subscriber with four months of tenure, 15 weekly viewing hours, and a monthly recharge of â‚¹520 was assigned to the At-Risk segment.
+A new subscriber with four months of tenure, 15 weekly viewing hours, and a monthly recharge of ₹520 was assigned to the At-Risk segment.
 
 The nearest-centroid distance was approximately 0.1529, and the manual nearest-centroid assignment agreed with "kmeans.predict()".
 
@@ -504,10 +504,10 @@ The seven specified features were used to compare:
 
 All models used StandardScaler in a pipeline.
 
-Ridge and Lasso were tuned using five-fold GridSearchCV with RÂ² scoring and the specified alpha values.
+Ridge and Lasso were tuned using five-fold GridSearchCV with R² scoring and the specified alpha values.
 
-Model| Best Alpha| Mean CV RÂ²| Test RÂ²| Test MAE| Test RMSE
-Linear Regression| â€“| â€“| 0.993| 20.16| 24.70
+Model| Best Alpha| Mean CV R²| Test R²| Test MAE| Test RMSE
+Linear Regression| –| –| 0.993| 20.16| 24.70
 Ridge| 0.01| 0.9941| 0.993| 20.16| 24.70
 Lasso| 0.1| 0.9941| 0.9931| 20.11| 24.65
 
@@ -537,14 +537,14 @@ The best Ridge model was used to predict next-cycle recharge values for the 480 
 
 Revenue at risk was calculated as:
 
-"Revenue at Risk = Churn Probability Ã— Predicted Next Recharge"
+"Revenue at Risk = Churn Probability × Predicted Next Recharge"
 
 The top 15 subscribers were saved in "outputs/retention_priority.csv".
 
 Results:
 
 - Subscribers prioritised: 15
-- Total estimated revenue at risk: â‚¹8,716.53
+- Total estimated revenue at risk: ₹8,716.53
 - Subscribers who actually churned among the 15: 12
 
 The priority list is illustrative because it uses test-set subscribers whose actual outcomes are already available.
